@@ -1,5 +1,9 @@
 # One Emoji for the Market Today 🩸
 
+[![Make.fun entry](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7.svg)](https://make.fun/bounty/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7)
+[![Rank](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/bento14/one-emoji-market-today/rank.svg)](https://make.fun/bounty/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7)
+[![Reward](https://make.fun/badge/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7/bento14/one-emoji-market-today/reward.svg)](https://make.fun/bounty/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7)
+
 Entry for the make.fun bounty
 [One Emoji for the Market Today](https://make.fun/competitions/u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7).
 
