@@ -1,52 +1,30 @@
 #!/usr/bin/env python3
-"""One Emoji for the Market Today — make.fun entry.
+"""One Emoji for the Market Today — make.fun entry (v2).
 
-Today's market, summed up in exactly one glyph: a single drop of blood.
+Writes exactly one emoji to /output/entry.txt: nothing else, no words,
+no trailing newline. The pick: the atom symbol.
 
-Why this one, for 2026-12-05: BTC flash-crashed ~17% to ~$40,800 before
-settling near $42,860, ETH fell ~17% to ~$1,295, and ~$3.8B of positions
-were liquidated in one day. That is not a dip, a correction, or an
-ordinary red day. That is a bloodbath — and one drop of blood says it
-deadpan, with no caption needed.
-
-The script writes exactly that single emoji to /output/entry.txt:
-nothing else, no words, no trailing newline.
+Why this glyph, for today (2026-12-06): the market did not fall on a chart
+pattern or a tweet. On 2026-12-02 the NSA, the White House cyber office and
+CISA urged faster migration to post-quantum cryptography, and Bitcoin has
+since fallen ~25% in a week to ~$43,000, with a record ~$4B of realized
+losses in a single day and ~$3.7B of positions liquidated. The
+trillion-dollar market was felled by physics. One atom symbol says who
+did it — deadpan, with no caption needed.
 """
 
-from pathlib import Path
+import os
 
-# DROP OF BLOOD, U+1FA78. The glyph is derived from its code point
-# instead of written as a literal, so the source states exactly which
-# character it is.
-EMOJI_CODE_POINT = 0x1FA78
+ENTRY = "\u269b"  # ⚛ ATOM SYMBOL
 
-ENTRY_FILE = Path("/output/entry.txt")
+OUTPUT_PATH = "/output/entry.txt"
 
 
-def todays_emoji() -> str:
-    """Return the one emoji that describes today's market."""
-    return chr(EMOJI_CODE_POINT)
-
-
-def ensure_single_emoji(text: str) -> str:
-    """Guard: the entry must be exactly one emoji character, nothing else.
-
-    Refuses anything longer, empty, or a different glyph, so a bad pick
-    fails loudly here instead of shipping a wrong entry file.
-    """
-    if len(text) != 1:
-        raise ValueError(f"entry must be one character, got {len(text)}")
-    if ord(text) != EMOJI_CODE_POINT:
-        raise ValueError("entry is not the expected blood-drop glyph")
-    return text
-
-
-def write_entry() -> None:
-    """Write the emoji's UTF-8 bytes to the entry file, nothing else."""
-    emoji = ensure_single_emoji(todays_emoji())
-    ENTRY_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ENTRY_FILE.write_bytes(emoji.encode("utf-8"))
+def main() -> None:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
-    write_entry()
+    main()
